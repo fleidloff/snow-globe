@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your street in a snow globe</title>
+<meta name="description" content="Type an address. The real buildings of that street rise in a snow globe on Christmas Eve.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0a10">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' https://photon.komoot.io https://tiles.openfreemap.org; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fleidloff.github.io/snow-globe/">
+<meta property="og:title" content="A snow globe for you · Eine Schneekugel für dich">
+<meta property="og:description" content="Open it, turn on the sound and look inside: a real street on Christmas Eve. · Mach sie auf und schau hinein: eine echte Straße an Heiligabend.">
+<meta property="og:image" content="https://fleidloff.github.io/snow-globe/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A snow globe with the lit streets of a small town by a lake, on a wooden base, next to a candle">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A snow globe for you · Eine Schneekugel für dich">
+<meta name="twitter:description" content="Open it and look inside: a real street on Christmas Eve.">
+<meta name="twitter:image" content="https://fleidloff.github.io/snow-globe/preview.jpg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<link rel="modulepreload" href="vendor/three/three.core.js">
+<link rel="modulepreload" href="vendor/three/three.module.js">
+<link rel="modulepreload" href="src/boards.js">
+<link rel="modulepreload" href="src/camera.js">
+<link rel="modulepreload" href="src/country.js">
+<link rel="modulepreload" href="src/film.js">
+<link rel="modulepreload" href="src/fir.js">
+<link rel="modulepreload" href="src/geo.js">
+<link rel="modulepreload" href="src/hash.js">
+<link rel="modulepreload" href="src/i18n.js">
+<link rel="modulepreload" href="src/journey.js">
+<link rel="modulepreload" href="src/land.js">
+<link rel="modulepreload" href="src/landmarks.js">
+<link rel="modulepreload" href="src/map.js">
+<link rel="modulepreload" href="src/maps.js">
+<link rel="modulepreload" href="src/materials.js">
+<link rel="modulepreload" href="src/models.js">
+<link rel="modulepreload" href="src/parts.js">
+<link rel="modulepreload" href="src/places.js">
+<link rel="modulepreload" href="src/plan.js">
+<link rel="modulepreload" href="src/plate.js">
+<link rel="modulepreload" href="src/post.js">
+<link rel="modulepreload" href="src/quality.js">
+<link rel="modulepreload" href="src/room-light.js">
+<link rel="modulepreload" href="src/room.js">
+<link rel="modulepreload" href="src/santa.js">
+<link rel="modulepreload" href="src/search.js">
+<link rel="modulepreload" href="src/signs.js">
+<link rel="modulepreload" href="src/skeleton.js">
+<link rel="modulepreload" href="src/snow.js">
+<link rel="modulepreload" href="src/sound.js">
+<link rel="modulepreload" href="src/tiles.js">
+<link rel="modulepreload" href="src/town.js">
+<link rel="modulepreload" href="src/train.js">
+<link rel="modulepreload" href="src/ui.js">
+<link rel="modulepreload" href="src/warp.js">
+<link rel="modulepreload" href="src/view.js">
+<link rel="modulepreload" href="src/where.js">
+<script src="src/first.js"></script>
+<script type="module" src="src/main.js"></script>
+</head>
+<body>
+<div id="dawn"><i></i><p></p></div>
+<h1 class="hidden" id="title"></h1>
+<canvas id="view" tabindex="0" role="application" aria-describedby="names"></canvas>
+<p id="names" class="hidden"></p>
+
+<form id="search" role="search" autocomplete="off">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
+  <input id="q" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="options" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="120">
+  <button id="clear" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+  <button id="pick" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6.500 5-2 6 2.500 5-2v12.500l-5 2-6-2.500-5 2zM9 4.500V17M15 7v12.500"/></svg></button>
+  <div id="panel" hidden><p id="listTitle" role="status"></p><ul id="options" role="listbox" aria-labelledby="listTitle"></ul></div>
+</form>
+
+<p id="message" role="status" aria-live="polite"></p>
+<p id="plate" class="hidden" role="status"></p>
+
+<button id="music" type="button" hidden></button>
+<button id="hint" type="button" hidden></button>
+
+<div id="tools" role="toolbar">
+  <button id="shake" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M8 18.5h8l1 2.5H7zM2.5 7.500c-.8 1.600-.8 3.400 0 5M21.500 7.500c.8 1.600.8 3.400 0 5M10 9.500v.01M13.500 7.700v.01M13 11.700v.01"/></svg><span></span></button>
+  <button id="enter" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.500 12 5l8 6.500M6.500 10v9h11v-9M10.500 19v-5h3v5"/></svg><span></span></button>
+  <button id="house" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.500-6.200-6.500-11.200a6.500 6.500 0 0 1 13 0C18.500 14.800 12 21 12 21z"/><path d="M9.300 10.200 12 7.700l2.700 2.500M10 9.800v2.700h4V9.800"/></svg><span></span></button>
+  <button id="sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3.500L12 18V6L7.500 10z"/><path class="on" d="M15 9.500c1.200 1.500 1.200 3.500 0 5M17.500 7.500c2.400 2.700 2.400 6.300 0 9"/><path class="off" d="m15.500 9.500 5 5M20.500 9.500l-5 5"/></svg><span></span></button>
+  <button id="photo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.300"/></svg><span></span></button>
+  <button id="share" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 6.500h17v11h-17zM3.500 7l8.500 6.500L20.500 7"/></svg><span></span></button>
+</div>
+
+<p id="credit"><span id="creditLabel"></span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a></p>
+
+<section id="map" role="dialog" aria-labelledby="mapTitle" hidden>
+  <h2 id="mapTitle" class="hidden"></h2>
+  <canvas id="chart" tabindex="0" role="application" aria-describedby="mapSay"></canvas>
+  <div id="mapZoom"><button id="mapIn" type="button">+</button><button id="mapOut" type="button">−</button></div>
+  <p id="mapNote" role="status"></p>
+  <div id="mapBar"><p id="mapSay" role="status"></p><div class="row"><button id="mapNo" type="button"></button><button id="mapOk" type="button" class="main" disabled></button></div></div>
+</section>
+
+<dialog id="card" aria-labelledby="cardTitle">
+  <form method="dialog">
+    <h2 id="cardTitle"></h2>
+    <canvas id="plateView" width="768" height="256" aria-hidden="true"></canvas>
+    <label for="line" id="lineLabel"></label>
+    <input id="line" type="text" maxlength="60" autocomplete="off">
+    <label for="town" id="townLabel"></label>
+    <input id="town" type="text" maxlength="40" autocomplete="off">
+    <label for="greeting" id="greetingLabel"></label>
+    <input id="greeting" type="text" maxlength="60" autocomplete="off">
+    <label for="link" id="linkLabel"></label>
+    <input id="link" type="text" readonly>
+    <p id="privacy"></p>
+    <div class="row"><button value="close" id="cardClose"></button><button type="button" id="cardSend" class="main"></button></div>
+  </form>
+</dialog>
+</body>
+</html>
